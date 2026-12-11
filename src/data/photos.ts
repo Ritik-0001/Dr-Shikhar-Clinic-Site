@@ -1,3 +1,4 @@
+import { branches } from "./branches";
 import { doctors } from "./doctors";
 import { treatmentPages } from "./treatments";
 
@@ -32,6 +33,17 @@ export const photoSlots: PhotoSlot[] = [
     hint: "A portrait photo: the doctor, the reception or a smiling patient. Keep the subject in the middle.",
     alt: "Shree Hari Dental Care",
   },
+  ...[1, 2, 3, 4, 5].map(
+    (n): PhotoSlot => ({
+      id: `home-slide-${n}`,
+      group: "Home",
+      label: `Home slideshow photo ${n}`,
+      where: "Slideshow in the big arch beside the headline, after the main photo",
+      ratio: "4 / 5",
+      hint: "Real clinic photos: the treatment room, a patient in the chair, the doctor at work, or a procedure being explained. No stock photos.",
+      alt: "Inside Shree Hari Dental Care",
+    }),
+  ),
   {
     id: "clinic-nikol-ahmedabad",
     group: "Clinics",
@@ -50,6 +62,19 @@ export const photoSlots: PhotoSlot[] = [
     hint: "The clinic front or the waiting area, taken in landscape.",
     alt: "Shree Hari Dental Care clinic in Dhrangadhra",
   },
+  ...branches.flatMap((b) =>
+    [1, 2, 3].map(
+      (n): PhotoSlot => ({
+        id: `gallery-${b.slug}-${n}`,
+        group: "Clinics",
+        label: `${b.shortName} gallery photo ${n}`,
+        where: "Clinic photo gallery on the home page, below the treatments",
+        ratio: "4 / 3",
+        hint: "What this clinic has: the treatment room, the chairs, the X-ray unit, the sterilisation area or the waiting room.",
+        alt: `Inside the ${b.shortName} clinic of Shree Hari Dental Care`,
+      }),
+    ),
+  ),
   ...doctors.map(
     (d): PhotoSlot => ({
       id: `doctor-${d.slug}`,

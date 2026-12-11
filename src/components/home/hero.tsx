@@ -4,8 +4,8 @@ import { ArrowRight, CalendarCheck, Heart, Star } from "lucide-react";
 import { OpenNow } from "@/components/branches/open-now";
 import { ButtonLink } from "@/components/ui/button";
 import { branches } from "@/data/branches";
-import { SiteImage } from "@/components/ui/site-image";
-import { getPhoto } from "@/lib/cms/content";
+import { HeroSlideshow } from "@/components/home/hero-slideshow";
+import { getPhoto, type SitePhoto } from "@/lib/cms/content";
 import { site } from "@/data/site";
 
 const totalReviews = branches.reduce((n, b) => n + b.google.reviews, 0);
@@ -20,8 +20,15 @@ function Underline() {
   );
 }
 
+/** Main photo first, then the slideshow photos, in order. Empty slots are skipped. */
+async function heroSlides(): Promise<SitePhoto[]> {
+  const ids = ["home-hero", "home-slide-1", "home-slide-2", "home-slide-3", "home-slide-4", "home-slide-5"];
+  const photos = await Promise.all(ids.map((id) => getPhoto(id)));
+  return photos.filter((p): p is SitePhoto => p !== null);
+}
+
 export async function Hero() {
-  const heroPhoto = await getPhoto("home-hero");
+  const slides = await heroSlides();
   return (
     <section className="relative isolate overflow-hidden">
       {/* atmosphere: two big, soft warm glows that fade out before the section edge */}
@@ -54,6 +61,9 @@ export async function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row [&>*]:max-sm:w-full">
             <ButtonLink href="/appointment" size="lg">
               <CalendarCheck className="size-5" aria-hidden="true" /> Book Appointment
+              <span lang="gu" className="font-gujarati text-[0.8125rem] font-semibold opacity-80">
+                · એપોઇન્ટમેન્ટ બુક કરો
+              </span>
             </ButtonLink>
             <ButtonLink href="/treatments" variant="outline" size="lg">
               Explore Treatments <ArrowRight className="size-5" aria-hidden="true" />
@@ -78,8 +88,8 @@ export async function Hero() {
             <div className="absolute inset-0 -translate-x-3 -translate-y-3 rounded-t-[999px] rounded-b-[2rem] border border-primary-900/15 sm:-translate-x-4 sm:-translate-y-4" aria-hidden="true" />
 
             <div className="relative isolate size-full overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-primary-950 shadow-lift">
-              {heroPhoto ? (
-                <SiteImage src={heroPhoto.src} alt={heroPhoto.alt} fill sizes="(min-width: 1024px) 28rem, 70vw" className="object-cover" preload />
+              {slides.length > 0 ? (
+                <HeroSlideshow slides={slides} />
               ) : (
                 <>
                   <span className="glow absolute -right-24 -top-24 -z-10 size-72 [--glow:rgb(58_116_192/0.55)]" aria-hidden="true" />

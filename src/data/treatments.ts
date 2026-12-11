@@ -473,3 +473,36 @@ export const treatmentHref = (t: Treatment) => t.href ?? `/treatments/${t.slug}`
 /** Everything except implants (which has its own bespoke page) is rendered by /treatments/[slug] */
 export const treatmentPages = treatments.filter((t) => !t.href);
 export const totalProcedures = treatments.reduce((n, t) => n + t.procedures.length, 0);
+
+/** One tile in the home page's "What we treat" grid. */
+export type ShowcaseTile = { key: string; title: string; tagline: string; icon: DentalIconName; href: string; featured: boolean };
+
+/**
+ * Home page grid, as agreed with the client (Oct 27 call): high-value treatments first, Clear Aligners shown as
+ * their own tile in place of Periodontics, and Preventive moved to the end. Implants stay the highlighted tile.
+ * Every speciality, Periodontics included, is still listed in full on /treatments.
+ */
+const showcaseOrder = [
+  "dental-implants",
+  "root-canal-treatment",
+  "restorative-dentistry",
+  "aligners",
+  "cosmetic-dentistry",
+  "prosthodontics",
+  "orthodontics",
+  "oral-surgery",
+  "general-dentistry",
+  "pediatric-dentistry",
+  "preventive-dentistry",
+] as const;
+
+export const homeShowcase: ShowcaseTile[] = showcaseOrder.flatMap((slug): ShowcaseTile[] => {
+  if (slug === "aligners") {
+    const ortho = treatments.find((t) => t.slug === "orthodontics");
+    if (!ortho) return [];
+    return [{ key: "aligners", title: "Clear Aligners", tagline: "Invisible teeth straightening", icon: "ortho", href: treatmentHref(ortho), featured: false }];
+  }
+  const t = treatments.find((x) => x.slug === slug);
+  if (!t) return [];
+  return [{ key: t.slug, title: t.title, tagline: t.tagline, icon: t.icon, href: treatmentHref(t), featured: t.slug === "dental-implants" }];
+});

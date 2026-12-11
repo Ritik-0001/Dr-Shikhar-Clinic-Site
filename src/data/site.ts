@@ -43,6 +43,15 @@ export const site = {
 
   /** Treatment categories + counts used in the trust strip (kept in sync from data files). */
   founded: null as number | null, // TODO(client): add the year the clinic was founded to show "Since …"
+
+  /** Dental chairs across all clinics, shown in the stats strip (agreed on the Oct 27 call). */
+  dentalChairs: 4,
+
+  /**
+   * Patients treated so far, shown by the home-page counter (Dec 5 call: start at 5,000).
+   * TODO(client): Dr. Shikhar to confirm the current figure from the records.
+   */
+  patientsTreated: 5000,
 } as const;
 
 export type Site = typeof site;
