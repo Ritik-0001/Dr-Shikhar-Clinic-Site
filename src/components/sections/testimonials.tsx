@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Quote, Star } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { branches } from "@/data/branches";
@@ -11,6 +12,10 @@ export function Stars({ count = 5, className = "size-4" }: { count?: number; cla
       ))}
     </span>
   );
+}
+
+function reviewLink(t: Testimonial) {
+  return branches.find((b) => b.shortName === t.branch || b.slug === t.branch.toLowerCase())?.mapsUrl;
 }
 
 export function TestimonialCard({ t }: { t: Testimonial }) {
@@ -35,7 +40,20 @@ export function TestimonialCard({ t }: { t: Testimonial }) {
             <span className="font-bold text-ink">{t.name}</span>
             <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-bold text-ink-soft">{t.branch}</span>
           </span>
-          <span className="block truncate text-sm text-muted">{t.treatment}</span>
+          <span className="flex items-center justify-between gap-3 text-sm text-muted">
+            <span className="truncate">{t.treatment ?? "Patient review"}</span>
+            {!t.sample && reviewLink(t) && (
+              <a
+                href={reviewLink(t)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1 font-bold text-accent-700 hover:text-accent-800"
+                aria-label={`Read ${t.name}'s review on Google (${t.branch} clinic)`}
+              >
+                Google <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            )}
+          </span>
         </span>
       </figcaption>
     </figure>
@@ -108,7 +126,7 @@ export function TestimonialsSection() {
           <SectionHeading
             eyebrow="Patient stories"
             title={<span id="testimonials-heading">Comfortable, honest care, in our patients&apos; words</span>}
-            description="Trust is earned one appointment at a time. See what patients say about their experience at Shree Hari Dental Care."
+            description="Real reviews from our Google listings in Nikol and Dhrangadhra, quoted exactly as patients wrote them."
           />
           <GoogleSummary />
         </div>
@@ -116,6 +134,11 @@ export function TestimonialsSection() {
           {testimonials.slice(0, 3).map((t) => (
             <TestimonialCard key={t.quote} t={t} />
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          <Link href="/testimonials" className="inline-flex items-center gap-1 font-bold text-accent-700 hover:text-accent-800">
+            Read more patient reviews <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
         <SampleNotice />
       </div>

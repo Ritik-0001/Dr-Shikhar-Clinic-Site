@@ -8,6 +8,7 @@ import { NriSection } from "@/components/home/nri";
 import { PatientsCounter } from "@/components/home/patients";
 import { TeamCarousel } from "@/components/home/team";
 import { TreatmentsShowcase } from "@/components/home/treatments";
+import { TestimonialsSection } from "@/components/sections/testimonials";
 import { CtaBanner } from "@/components/ui/cta-banner";
 import { JsonLd } from "@/components/ui/json-ld";
 import { branches } from "@/data/branches";
@@ -36,6 +37,7 @@ export default function HomePage() {
       <NriSection />
       <ClinicGallery />
       <TeamCarousel />
+      <TestimonialsSection />
       <ClinicsSection />
       <FaqTeaser />
       <CtaBanner className="pt-16 sm:pt-24" />

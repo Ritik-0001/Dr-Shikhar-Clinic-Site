@@ -56,7 +56,7 @@ export const branches: Branch[] = [
     coordinates: { lat: 23.050067, lng: 72.6639456 },
     mapsUrl: "https://maps.app.goo.gl/TRC877E2GpLBi8V88",
     featureId: "0x395e87a367bbc343:0x8b2354c43b332f77",
-    google: { rating: 5.0, reviews: 15 },
+    google: { rating: 5.0, reviews: 19 },
     tagline: "Our Ahmedabad clinic",
     intro:
       "Our Nikol clinic brings complete multispeciality dental care to east Ahmedabad: from routine check-ups and scaling to root canal treatment, dental implants, braces and clear aligners.",
@@ -78,7 +78,7 @@ export const branches: Branch[] = [
     coordinates: { lat: 22.9929207, lng: 71.4695988 },
     mapsUrl: "https://maps.app.goo.gl/dEHREKd95KL6FyMH7",
     featureId: "0x3959635243da7709:0x9a1864fc3581c855",
-    google: { rating: 5.0, reviews: 15 },
+    google: { rating: 5.0, reviews: 18 },
     tagline: "Our Dhrangadhra clinic",
     intro:
       "Our Dhrangadhra clinic offers the same ethical, painless and evidence-based dental care to patients in Dhrangadhra and across Surendranagar district.",
