@@ -144,7 +144,6 @@ export default function TreatmentsPage() {
           bodyLocation: "Mouth and teeth",
           relevantSpecialty: "https://schema.org/Dentistry",
           mainEntityOfPage: absoluteUrl("/treatments"),
-          sameAs: absoluteUrl(m.detailHref),
         }))}
       />
     </>

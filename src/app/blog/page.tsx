@@ -1,45 +1,51 @@
 import type { Metadata } from "next";
 import { BlogCard } from "@/components/blog/blog-card";
+import { BlogFilter } from "@/components/blog/blog-filter";
 import { CtaBanner } from "@/components/ui/cta-banner";
 import { PageHero } from "@/components/ui/page-hero";
+import { blogGroup } from "@/data/blog";
 import { getAllPosts } from "@/lib/cms/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Dental Health Blog",
+  title: "Dental Health Blog & Patient Guides | Shree Hari Dental Care",
+  absoluteTitle: true,
   description:
-    "Plain-language oral health guides from Shree Hari Dental Care covering root canals, dental implants, braces vs aligners, teeth whitening, gum disease, children's teeth and oral cancer screening.",
+    "Clinical articles and patient guides by Dr. Shikhar Selara on dental implants, root canal care, tooth sensitivity, and oral hygiene.",
   path: "/blog",
-  keywords: ["dental blog India", "oral health tips", "root canal treatment Ahmedabad", "dental implants Ahmedabad", "teeth whitening Ahmedabad"],
+  keywords: ["dental blog India", "dental implants guide", "root canal care", "oral hygiene tips", "tooth sensitivity"],
 });
 
 export default async function BlogPage() {
-  const sortedPosts = await getAllPosts();
-  const categories = [...new Set(sortedPosts.map((p) => p.category))];
+  const posts = await getAllPosts();
+  const counts: Record<string, number> = { all: posts.length };
+  for (const p of posts) {
+    const g = blogGroup(p);
+    if (g) counts[g] = (counts[g] ?? 0) + 1;
+  }
   return (
     <>
       <PageHero
-        eyebrow="Blog & oral health education"
-        title="Healthy teeth start with good information"
-        description="Straightforward guides from our dental team: what treatments involve, how to look after your teeth and when to see a dentist."
+        eyebrow="Blog & patient resources"
+        title="Dental Health Guides & Patient Resources"
+        description="Straightforward guides on what treatments involve, how to look after your teeth and when to see a dentist."
         breadcrumbs={[{ label: "Blog" }]}
       />
 
-      <section className="section-y pt-4 sm:pt-6">
-        <h2 className="sr-only">Articles</h2>
+      <section className="section-y pt-4 sm:pt-6" aria-labelledby="articles-heading">
+        <h2 id="articles-heading" className="sr-only">
+          Articles
+        </h2>
         <div className="container-page">
-          <ul className="mb-10 flex flex-wrap gap-2" aria-label="Topics covered">
-            {categories.map((c) => (
-              <li key={c} className="rounded-full border border-line bg-white px-4 py-2 text-sm font-bold text-primary-800">
-                {c}
-              </li>
-            ))}
-          </ul>
-          <div className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {sortedPosts.map((p, i) => (
-              <BlogCard key={p.slug} post={p} index={i} />
-            ))}
-          </div>
+          <BlogFilter counts={counts}>
+            <ul className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {posts.map((p, i) => (
+                <li key={p.slug} data-group={blogGroup(p) ?? "other"}>
+                  <BlogCard post={p} index={i} />
+                </li>
+              ))}
+            </ul>
+          </BlogFilter>
         </div>
       </section>
 

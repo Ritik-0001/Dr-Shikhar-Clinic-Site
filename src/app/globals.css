@@ -646,3 +646,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Blog hub filter (components/blog/blog-filter.tsx): hide cards outside the chosen topic. */
+[data-blog-filter="implants"] [data-group]:not([data-group="implants"]),
+[data-blog-filter="root-canal"] [data-group]:not([data-group="root-canal"]),
+[data-blog-filter="preventive"] [data-group]:not([data-group="preventive"]) {
+  display: none;
+}
