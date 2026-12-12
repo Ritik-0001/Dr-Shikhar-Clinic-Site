@@ -37,8 +37,9 @@ export type SitePhoto = { src: string; alt: string };
 
 export async function getPhoto(slotId: string): Promise<SitePhoto | null> {
   const entry = (await getState()).photos[slotId];
-  if (!entry?.src) return null;
-  return { src: entry.src, alt: entry.alt || getPhotoSlot(slotId)?.alt || "" };
+  const slot = getPhotoSlot(slotId);
+  if (!entry?.src) return slot?.defaultSrc ? { src: slot.defaultSrc, alt: slot.alt } : null;
+  return { src: entry.src, alt: entry.alt || slot?.alt || "" };
 }
 
 /* ------------------------------------------------------------------ posts */
