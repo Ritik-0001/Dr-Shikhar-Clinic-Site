@@ -155,7 +155,7 @@ export default async function BranchPage({ params }: Props) {
           <SectionHeading
             eyebrow={`Treatments in ${b.area}`}
             title={<span id="branch-treatments">Complete dental care in {place(b)}</span>}
-            description="Eleven dental specialities, explained in plain language. Please confirm the availability of a specific procedure when you book."
+            description="Every dental speciality, explained in plain language. Please confirm the availability of a specific procedure when you book."
           />
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {treatments.map((t) => (
