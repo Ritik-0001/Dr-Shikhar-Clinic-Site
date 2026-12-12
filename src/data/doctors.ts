@@ -40,9 +40,20 @@ export const doctors: Doctor[] = [
       { title: "Strict sterilization, every time", text: "International-standard infection control behind every treatment." },
     ],
   },
-  // Visiting consultants: names, degrees and photos sent by Dr. Shikhar on WhatsApp during the Dec 5 call.
-  // TODO(client): Dr. Dhruvil Popat and Dr. Akshay Vaja (one MDS Prosthodontist, one MDS Periodontist) to be added once
-  // the clinic confirms which photo and speciality belongs to whom.
+  // Visiting consultants: names, degrees and photos sent by Dr. Shikhar on WhatsApp during the Dec 5 call
+  // (photo-to-name order confirmed by Ritik on Dec 12).
+  {
+    slug: "dr-dhruvil-popat",
+    name: "Dr. Dhruvil Popat",
+    credential: "MDS",
+    title: "Prosthodontist",
+    role: "Visiting Consultant, Prosthodontics",
+    initials: "DP",
+    photo: "/images/team/dr-dhruvil-popat.jpg",
+    specialties: ["Prosthodontics"],
+    bio: ["Dr. Dhruvil Popat is an MDS prosthodontist and a visiting consultant at Shree Hari Dental Care."],
+    principles: [],
+  },
   {
     slug: "dr-nikunj-acharya",
     name: "Dr. Nikunj Acharya",
@@ -53,6 +64,18 @@ export const doctors: Doctor[] = [
     photo: "/images/team/dr-nikunj-acharya.jpg",
     specialties: ["Prosthodontics"],
     bio: ["Dr. Nikunj Acharya is an MDS prosthodontist and a visiting consultant at Shree Hari Dental Care."],
+    principles: [],
+  },
+  {
+    slug: "dr-akshay-vaja",
+    name: "Dr. Akshay Vaja",
+    credential: "MDS",
+    title: "Periodontist",
+    role: "Visiting Consultant, Periodontics",
+    initials: "AV",
+    photo: "/images/team/dr-akshay-vaja.jpg",
+    specialties: ["Periodontics"],
+    bio: ["Dr. Akshay Vaja is an MDS periodontist and a visiting consultant at Shree Hari Dental Care."],
     principles: [],
   },
   {
