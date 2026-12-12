@@ -40,4 +40,31 @@ export const doctors: Doctor[] = [
       { title: "Strict sterilization, every time", text: "International-standard infection control behind every treatment." },
     ],
   },
+  // Visiting consultants: names, degrees and photos sent by Dr. Shikhar on WhatsApp during the Dec 5 call.
+  // TODO(client): Dr. Dhruvil Popat and Dr. Akshay Vaja (one MDS Prosthodontist, one MDS Periodontist) to be added once
+  // the clinic confirms which photo and speciality belongs to whom.
+  {
+    slug: "dr-nikunj-acharya",
+    name: "Dr. Nikunj Acharya",
+    credential: "MDS",
+    title: "Prosthodontist",
+    role: "Visiting Consultant, Prosthodontics",
+    initials: "NA",
+    photo: "/images/team/dr-nikunj-acharya.jpg",
+    specialties: ["Prosthodontics"],
+    bio: ["Dr. Nikunj Acharya is an MDS prosthodontist and a visiting consultant at Shree Hari Dental Care."],
+    principles: [],
+  },
+  {
+    slug: "dr-mansi-mankodiya",
+    name: "Dr. Mansi Mankodiya",
+    credential: "MDS",
+    title: "Oral & Maxillofacial Surgeon",
+    role: "Visiting Consultant, Oral Surgery",
+    initials: "MM",
+    photo: "/images/team/dr-mansi-mankodiya.jpg",
+    specialties: ["Oral & maxillofacial surgery"],
+    bio: ["Dr. Mansi Mankodiya is an MDS oral and maxillofacial surgeon and a visiting consultant at Shree Hari Dental Care."],
+    principles: [],
+  },
 ];

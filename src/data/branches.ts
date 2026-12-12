@@ -72,7 +72,7 @@ export const branches: Branch[] = [
     postalCode: "363310",
     streetAddress: "Navyug Road, Surendranagar",
     fullAddress: "Navyug Road, Surendranagar, Dhrangadhra, Gujarat 363310",
-    landmark: "Navyug Road",
+    landmark: "Opp. Ghanshyam Mandir, Navyug Road", // from the clinic's own Diwali post (WhatsApp, Nov 8)
     plusCode: "XFV9+5R Dhrangadhra, Gujarat",
     phone: { display: "+91 94276 64500", tel: "+919427664500", whatsapp: "919427664500" },
     coordinates: { lat: 22.9929207, lng: 71.4695988 },

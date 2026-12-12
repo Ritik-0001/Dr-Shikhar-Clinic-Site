@@ -19,6 +19,27 @@ export type PhotoSlot = {
   hint: string;
   /** Default alt text (the admin can override it per photo) */
   alt: string;
+  /** Photo in /public shown until one is uploaded in the admin panel (client-supplied photos only) */
+  defaultSrc?: string;
+};
+
+/**
+ * Client-supplied clinic photos (sent on WhatsApp: Nikol on Oct 28, Dhrangadhra on Dec 3), resized and stripped of
+ * location data. Each is the default for the slots below; an upload in the admin panel replaces it.
+ */
+const clinicPhotos = {
+  nikolRoom: "/images/clinics/nikol-treatment-room.jpg",
+  nikolChair: "/images/clinics/nikol-dental-chair.jpg",
+  dhgRoom: "/images/clinics/dhrangadhra-treatment-room.jpg",
+  dhgChair: "/images/clinics/dhrangadhra-dental-chair.jpg",
+  dhgOperatory: "/images/clinics/dhrangadhra-operatory.jpg",
+};
+
+const slideDefaults: Record<number, string> = { 1: clinicPhotos.dhgRoom, 2: clinicPhotos.nikolChair, 3: clinicPhotos.dhgChair };
+
+const galleryDefaults: Record<string, string[]> = {
+  "nikol-ahmedabad": [clinicPhotos.nikolRoom, clinicPhotos.nikolChair],
+  dhrangadhra: [clinicPhotos.dhgRoom, clinicPhotos.dhgChair, clinicPhotos.dhgOperatory],
 };
 
 export const photoGroups: PhotoSlot["group"][] = ["Home", "Clinics", "Team", "About", "Treatments"];
@@ -31,7 +52,8 @@ export const photoSlots: PhotoSlot[] = [
     where: "Big arch beside the headline on the home page",
     ratio: "4 / 5",
     hint: "A portrait photo: the doctor, the reception or a smiling patient. Keep the subject in the middle.",
-    alt: "Shree Hari Dental Care",
+    alt: "Treatment room at Shree Hari Dental Care, Nikol",
+    defaultSrc: clinicPhotos.nikolRoom,
   },
   ...[1, 2, 3, 4, 5].map(
     (n): PhotoSlot => ({
@@ -42,6 +64,7 @@ export const photoSlots: PhotoSlot[] = [
       ratio: "4 / 5",
       hint: "Real clinic photos: the treatment room, a patient in the chair, the doctor at work, or a procedure being explained. No stock photos.",
       alt: "Inside Shree Hari Dental Care",
+      defaultSrc: slideDefaults[n],
     }),
   ),
   {
@@ -52,6 +75,7 @@ export const photoSlots: PhotoSlot[] = [
     ratio: "16 / 7",
     hint: "The clinic front or the waiting area, taken in landscape.",
     alt: "Shree Hari Dental Care clinic in Nikol, Ahmedabad",
+    defaultSrc: clinicPhotos.nikolRoom,
   },
   {
     id: "clinic-dhrangadhra",
@@ -61,6 +85,7 @@ export const photoSlots: PhotoSlot[] = [
     ratio: "16 / 7",
     hint: "The clinic front or the waiting area, taken in landscape.",
     alt: "Shree Hari Dental Care clinic in Dhrangadhra",
+    defaultSrc: clinicPhotos.dhgRoom,
   },
   ...branches.flatMap((b) =>
     [1, 2, 3].map(
@@ -72,6 +97,7 @@ export const photoSlots: PhotoSlot[] = [
         ratio: "4 / 3",
         hint: "What this clinic has: the treatment room, the chairs, the X-ray unit, the sterilisation area or the waiting room.",
         alt: `Inside the ${b.shortName} clinic of Shree Hari Dental Care`,
+        defaultSrc: galleryDefaults[b.slug]?.[n - 1],
       }),
     ),
   ),
