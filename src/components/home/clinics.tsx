@@ -12,7 +12,7 @@ export function ClinicsSection() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="Find a clinic"
-            title={<span id="branches-heading">Two clinics, one standard of care</span>}
+            title={<span id="branches-heading">Our Dental Clinics</span>}
             description="Visit us in Nikol, Ahmedabad or in Dhrangadhra. Same ethical, painless and evidence-based dentistry at both."
           />
           <ButtonLink href="/branches" variant="outline" className="self-start lg:self-auto">
