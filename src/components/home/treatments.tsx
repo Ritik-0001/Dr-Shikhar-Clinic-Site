@@ -3,21 +3,22 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { DentalIcon } from "@/components/icons/dental-icons";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { treatmentHref, treatments } from "@/data/treatments";
+import { homeShowcase } from "@/data/treatments";
 import { cn } from "@/lib/cn";
 
 const tile =
   "group relative isolate flex h-full min-h-[9.75rem] flex-col overflow-hidden rounded-3xl p-4 transition-[box-shadow,translate] duration-300 hover:-translate-y-1 sm:min-h-[12.5rem] sm:p-6";
 
-/** "What we treat": every speciality as a compact tile. Implants (a key service) are the deep navy tile. */
+/** "What we treat": the agreed home-page selection as compact tiles. Implants (a key service) are the deep navy tile. */
 export function TreatmentsShowcase() {
   return (
     <section className="section-y pt-4 sm:pt-6" aria-labelledby="treatments-heading">
       <div className="container-page">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          {/* TODO(client): placeholder title until the client picks a tagline (Oct 27 call: no specialty count, more clinics planned) */}
           <SectionHeading
             eyebrow="What we treat"
-            title={<span id="treatments-heading">{treatments.length} specialities, one trusted clinic</span>}
+            title={<span id="treatments-heading">Every speciality your smile needs</span>}
             description="From a routine check-up to a complete smile makeover, every treatment is planned around you and explained before we begin."
           />
           <ButtonLink href="/treatments" variant="outline" className="self-start max-sm:hidden lg:self-auto">
@@ -26,12 +27,12 @@ export function TreatmentsShowcase() {
         </div>
 
         <ul className="mt-10 grid grid-cols-2 gap-2.5 sm:mt-12 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {treatments.map((t) => {
-            const featured = t.slug === "dental-implants";
+          {homeShowcase.map((t) => {
+            const featured = t.featured;
             return (
-              <li key={t.slug}>
+              <li key={t.key}>
                 <Link
-                  href={treatmentHref(t)}
+                  href={t.href}
                   className={cn(
                     tile,
                     featured

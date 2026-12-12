@@ -30,6 +30,15 @@ export function CtaBanner({
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/appointment" size="lg">
                 <CalendarCheck className="size-5" aria-hidden="true" /> Book Appointment
+                <span lang="gu" className="font-gujarati text-[0.8125rem] font-semibold opacity-80">
+                  · એપોઇન્ટમેન્ટ બુક કરો
+                </span>
+              </ButtonLink>
+              <ButtonLink href="/contact" variant="outline-light" size="lg">
+                Contact Us
+                <span lang="gu" className="font-gujarati text-[0.8125rem] font-semibold opacity-80">
+                  · સંપર્ક કરો
+                </span>
               </ButtonLink>
               <ButtonLink href="/branches" variant="outline-light" size="lg">
                 Find your nearest clinic <ArrowRight className="size-5" aria-hidden="true" />

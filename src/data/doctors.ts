@@ -9,11 +9,16 @@ export type Doctor = {
   photo: string | null;
   bio: string[];
   principles: { title: string; text: string }[];
+  /** Areas this doctor focuses on, shown on the home-page team carousel (e.g. ["Root canal", "Implants"]). */
+  specialties?: string[];
 };
 
 /**
  * TODO(client): send a portrait photo and any extra credentials / experience the doctor wants shown.
- * More doctors can be added to this array: the Our Doctors page renders one card per entry.
+ * More doctors can be added to this array: the Our Doctors page renders one card per entry, and the home page
+ * shows a team carousel once there is more than one doctor.
+ * TODO(client): Dec 5 call: Dr. Shikhar is sending every consultant's and permanent dentist's name, degree,
+ * specialties and photo. Add each one here (photos can also be uploaded in the admin panel, Team group).
  */
 export const doctors: Doctor[] = [
   {

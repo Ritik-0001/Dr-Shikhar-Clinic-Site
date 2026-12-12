@@ -52,7 +52,7 @@ export const about = {
     "Our team believes in preventive dentistry, patient education and long-term oral health, rather than temporary solutions. Every treatment is performed with strict sterilization protocols and personalised treatment planning.",
   ],
   vision:
-    "To become Gujarat's most trusted chain of multispeciality dental clinics by providing world-class dental treatment with transparency, technology and compassion.",
+    "To become Gujarat's most trusted dental franchise, providing world-class dental treatment with transparency, technology and compassion.",
   mission: [
     "Deliver ethical dental care",
     "Use the latest technology",

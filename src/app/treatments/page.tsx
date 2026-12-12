@@ -5,14 +5,14 @@ import { TreatmentCard } from "@/components/sections/treatment-card";
 import { CtaBanner } from "@/components/ui/cta-banner";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageHero } from "@/components/ui/page-hero";
-import { totalProcedures, treatmentHref, treatments } from "@/data/treatments";
+import { treatmentHref, treatments } from "@/data/treatments";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/contact";
 
 export const metadata: Metadata = pageMetadata({
   title: "Dental Treatments in Ahmedabad & Dhrangadhra",
   description:
-    "Explore 11 dental specialities at Shree Hari Dental Care. Check-ups, root canal, implants, braces & clear aligners, whitening, crowns, oral surgery, children's and gum care in Nikol, Ahmedabad and Dhrangadhra.",
+    "Explore every dental speciality at Shree Hari Dental Care. Check-ups, root canal, implants, braces & clear aligners, whitening, crowns, oral surgery, children's and gum care in Nikol, Ahmedabad and Dhrangadhra.",
   path: "/treatments",
   keywords: ["dental clinic Ahmedabad", "multispeciality dental clinic Gujarat", "dental treatments Ahmedabad"],
 });
@@ -23,7 +23,7 @@ export default function TreatmentsPage() {
       <PageHero
         eyebrow="Our treatments"
         title="Complete dental care for every smile"
-        description={`Eleven dental specialities and ${totalProcedures} procedures, from preventive check-ups to dental implants and clear aligners, explained in plain language so you always know what to expect.`}
+        description="Every dental speciality and procedure, from preventive check-ups to dental implants and clear aligners, explained in plain language so you always know what to expect."
         breadcrumbs={[{ label: "Treatments" }]}
       />
 
@@ -43,7 +43,7 @@ export default function TreatmentsPage() {
               <span>
                 <span className="eyebrow">At a glance</span>
                 <h2 id="glance-heading" className="font-display mt-3 text-[clamp(1.6rem,1.2rem+1.8vw,2.4rem)] leading-tight text-primary-900">
-                  Browse all {totalProcedures} procedures
+                  Browse all procedures
                 </h2>
               </span>
               <span className="faq-icon grid size-12 shrink-0 place-items-center rounded-full bg-white text-accent-700 transition-[transform,background-color,color] duration-300">

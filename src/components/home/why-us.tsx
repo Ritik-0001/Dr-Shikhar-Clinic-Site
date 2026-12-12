@@ -4,11 +4,11 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { whyHighlights } from "@/data/content";
 import { branches } from "@/data/branches";
 import { site } from "@/data/site";
-import { treatments } from "@/data/treatments";
 
+/** Agreed on the Oct 27 call, in this order: cities, dental chairs, days a week (no specialty count). */
 const stats = [
-  { value: String(treatments.length), label: "Specialities" },
-  { value: String(branches.length), label: "Clinics" },
+  { value: String(new Set(branches.map((b) => b.city)).size), label: "Cities" },
+  { value: String(site.dentalChairs), label: "Dental chairs" },
   { value: String(site.hours.openDays.length), label: "Days a week" },
 ];
 
