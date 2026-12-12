@@ -69,7 +69,7 @@ export default async function DentalImplantsPage() {
         }
         aside={
           <div className="relative mx-auto w-full max-w-md">
-            <span className="glow absolute -inset-12 -z-10 [--glow:rgb(246_205_188/0.75)]" aria-hidden="true" />
+            <span className="glow absolute -inset-12 -z-10 [--glow:rgb(54_98_158/0.12)]" aria-hidden="true" />
             <div className="rounded-[2rem] border border-line bg-white p-6 shadow-card">
               <ImplantDiagram className="h-auto w-full" />
             </div>

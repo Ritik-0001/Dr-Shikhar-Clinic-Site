@@ -12,7 +12,8 @@ import { cn } from "@/lib/cn";
 
 type TreatmentLink = { label: string; href: string; tagline: string; icon: DentalIconName };
 
-const isActive = (pathname: string, targets: string[]) => targets.some((t) => pathname === t || pathname.startsWith(`${t}/`));
+const isActive = (pathname: string, targets: string[]) =>
+  targets.some((t) => (t === "/" ? pathname === "/" : pathname === t || pathname.startsWith(`${t}/`)));
 
 /**
  * Desktop navigation with dropdowns. The menus are driven by state (not CSS :hover) so they always close when a
@@ -73,8 +74,8 @@ export function DesktopNav({ items, treatments }: { items: NavItem[]; treatments
                   className={cn(
                     "relative whitespace-nowrap px-3 py-2 text-[0.95rem] font-semibold transition-colors",
                     "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent-600 after:transition-transform after:duration-300",
-                    "hover:text-primary-900 hover:after:scale-x-100",
-                    active ? "text-primary-900 after:scale-x-100" : "text-ink-soft",
+                    "hover:text-white hover:after:scale-x-100",
+                    active ? "text-white after:scale-x-100" : "text-white/80",
                     hasMenu && "pr-1",
                   )}
                 >
@@ -87,7 +88,7 @@ export function DesktopNav({ items, treatments }: { items: NavItem[]; treatments
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => (isOpen ? closeMenu() : openMenu(item.label))}
-                    className="grid size-8 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-primary-900"
+                    className="grid size-8 cursor-pointer place-items-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
                   >
                     <ChevronDown className={cn("size-4 transition-transform duration-200", isOpen && "rotate-180")} aria-hidden="true" />
                   </button>
@@ -131,7 +132,7 @@ export function DesktopNav({ items, treatments }: { items: NavItem[]; treatments
                     <div>
                       <p className="eyebrow">Our treatments</p>
                       <p className="font-display mt-3 text-[1.9rem] leading-[1.1] text-primary-900">Complete care for every smile</p>
-                      <p className="mt-3 text-sm leading-relaxed text-muted">Eleven dental specialities, from check-ups to implants and clear aligners.</p>
+                      <p className="mt-3 text-sm leading-relaxed text-muted">From check-ups and root canals to guided implants and smile design.</p>
                       <ButtonLink href="/treatments" variant="secondary" size="sm" className="mt-5" onClick={() => closeMenu()}>
                         View all treatments <ArrowRight className="size-4" aria-hidden="true" />
                       </ButtonLink>

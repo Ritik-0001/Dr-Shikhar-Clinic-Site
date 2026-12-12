@@ -63,8 +63,8 @@ export default async function AboutPage() {
             </div>
           )}
           <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-white p-8 sm:p-12">
-            <span className="glow absolute -right-24 -top-24 -z-10 size-72 [--glow:rgb(236_205_150/0.5)]" aria-hidden="true" />
-            <span className="glow absolute -bottom-28 -left-20 -z-10 size-72 [--glow:rgb(246_205_188/0.7)]" aria-hidden="true" />
+            <span className="glow absolute -right-24 -top-24 -z-10 size-72 [--glow:rgb(197_160_89/0.18)]" aria-hidden="true" />
+            <span className="glow absolute -bottom-28 -left-20 -z-10 size-72 [--glow:rgb(54_98_158/0.12)]" aria-hidden="true" />
             <div className="flex flex-wrap items-center justify-center gap-x-9 gap-y-8">
               <Logo variant="stacked-gujarati" height={170} alt={`${site.name} (Gujarati logo)`} />
               <span className="hidden h-32 w-px bg-line sm:block" aria-hidden="true" />

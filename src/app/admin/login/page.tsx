@@ -14,8 +14,8 @@ export default async function LoginPage() {
 
   return (
     <div className="relative isolate grid min-h-dvh place-items-center overflow-hidden px-4 py-12">
-      <span className="glow absolute -right-40 -top-40 -z-10 size-[44rem] [--glow:rgb(236_205_150/0.5)]" aria-hidden="true" />
-      <span className="glow absolute -bottom-48 -left-40 -z-10 size-[40rem] [--glow:rgb(246_205_188/0.8)]" aria-hidden="true" />
+      <span className="glow absolute -right-40 -top-40 -z-10 size-[44rem] [--glow:rgb(197_160_89/0.18)]" aria-hidden="true" />
+      <span className="glow absolute -bottom-48 -left-40 -z-10 size-[40rem] [--glow:rgb(54_98_158/0.12)]" aria-hidden="true" />
       <div className="w-full max-w-md">
         <div className="flex justify-center">
           <Logo height={52} eager />

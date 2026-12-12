@@ -16,19 +16,19 @@ import { telUrl, whatsappUrl } from "@/lib/contact";
 
 const before = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Our Doctors", href: "/doctors" },
+  { label: "About", href: "/about" },
 ] as const;
 const after = [
-  { label: "Dental Implants", href: "/dental-implants" },
-  { label: "Smile Gallery", href: "/smile-gallery" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "NRI Dental Care", href: "/nri-dental-care" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 const secondary = [
-  { label: "Patient Testimonials", href: "/testimonials" },
+  { label: "Our Doctors", href: "/doctors" },
+  { label: "Dental Implants", href: "/dental-implants" },
+  { label: "NRI Cost Calculator", href: "/nri-dental-care#cost-calculator" },
   { label: "Technology & Safety", href: "/technology" },
-  { label: "Special Programs", href: "/special-programs" },
-  { label: "Blog", href: "/blog" },
+  { label: "Smile Gallery", href: "/smile-gallery" },
   { label: "FAQs", href: "/faqs" },
   { label: "Branch Locator", href: "/branches" },
 ] as const;
@@ -157,7 +157,7 @@ export function MobileMenu() {
           </nav>
 
           <div className="grid gap-3 border-t border-line bg-white px-5 py-5">
-            <ButtonLink href="/appointment" size="lg" className="w-full">
+            <ButtonLink href="/contact" size="lg" className="w-full">
               <CalendarCheck className="size-5" aria-hidden="true" /> Book Appointment
             </ButtonLink>
             <div className="grid grid-cols-2 gap-2">

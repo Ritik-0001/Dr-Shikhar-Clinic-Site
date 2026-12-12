@@ -33,8 +33,8 @@ export async function Hero() {
     <section className="relative isolate overflow-hidden">
       {/* atmosphere: two big, soft warm glows that fade out before the section edge */}
       <div className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" aria-hidden="true">
-        <span className="glow absolute -right-44 -top-48 size-[46rem] [--glow:rgb(236_205_150/0.5)]" />
-        <span className="glow absolute -left-60 top-1/3 size-[36rem] [--glow:rgb(246_205_188/0.8)]" />
+        <span className="glow absolute -right-44 -top-48 size-[46rem] [--glow:rgb(197_160_89/0.18)]" />
+        <span className="glow absolute -left-60 top-1/3 size-[36rem] [--glow:rgb(54_98_158/0.12)]" />
       </div>
 
       <div className="container-page grid items-center gap-10 pb-14 pt-8 sm:pb-20 sm:pt-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-10 lg:pb-28 lg:pt-16">
