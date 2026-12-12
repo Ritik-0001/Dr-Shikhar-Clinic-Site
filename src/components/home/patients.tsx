@@ -10,7 +10,7 @@ export function PatientsCounter() {
     <section className="pb-10 sm:pb-14" aria-labelledby="patients-heading">
       <div className="container-page">
         <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-white px-6 py-8 text-center sm:px-10 sm:py-10">
-          <span className="glow absolute -right-24 -top-28 -z-10 size-72 [--glow:rgb(236_205_150/0.45)]" aria-hidden="true" />
+          <span className="glow absolute -right-24 -top-28 -z-10 size-72 [--glow:rgb(197_160_89/0.18)]" aria-hidden="true" />
           <p className="font-display text-[clamp(3rem,2rem+4.5vw,5.25rem)] leading-none tracking-[-0.03em] text-primary-900">
             <CountUp target={site.patientsTreated} />
           </p>

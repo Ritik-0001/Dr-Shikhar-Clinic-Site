@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
 import { formatPostDateShort, type Post } from "@/data/blog";
+import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { PostCover } from "./post-cover";
 
@@ -22,6 +23,9 @@ export function BlogCard({ post, index = 0, featured = false }: { post: Post; in
           </Link>
         </h3>
         <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-muted">{post.excerpt}</p>
+        <p className="mt-4 text-[0.8125rem] font-semibold text-ink-soft">
+          {site.blogReviewedByFounder ? `Clinically reviewed by ${site.founder.name}` : `By the ${site.name} team`}
+        </p>
         <div className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4 text-[0.8125rem] font-semibold text-muted">
           <span className="flex items-center gap-2">
             <time dateTime={post.date}>{formatPostDateShort(post.date)}</time>

@@ -20,6 +20,18 @@ export const site = {
   locale: "en_IN",
   founder: { name: "Dr. Shikhar Selara", credential: "BDS, Dental Surgeon", role: "Founder, Shree Hari Dental Care" },
 
+  /**
+   * Professional registration shown in the footer and on the About page (Dec 9 spec).
+   * TODO(client): Dr. Shikhar to send his dental council registration number. Nothing is shown while this is null.
+   */
+  registration: null as string | null,
+
+  /**
+   * Set to true once Dr. Shikhar has read the built-in articles (he took this on during the Dec 5 call).
+   * Articles then show "Clinically reviewed by Dr. Shikhar Selara" and name him as author in their structured data.
+   */
+  blogReviewedByFounder: false,
+
   instagram: {
     handle: "shree_hari_dental_care",
     url: "https://www.instagram.com/shree_hari_dental_care/",

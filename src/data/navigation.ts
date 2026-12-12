@@ -3,37 +3,21 @@ import { treatments, treatmentHref } from "./treatments";
 export type NavChild = { label: string; href: string; description?: string };
 export type NavItem = { label: string; href: string; children?: NavChild[]; mega?: boolean };
 
-/** Desktop primary navigation. Every item has an href so it works on touch devices too. */
+/** Desktop primary navigation (Dec 9 spec): Home | About | Treatments | NRI Dental Care | Blog | Contact. */
 export const primaryNav: NavItem[] = [
+  { label: "Home", href: "/" },
   {
     label: "About",
     href: "/about",
     children: [
-      { label: "About Us", href: "/about", description: "Our story, vision, mission and values" },
-      { label: "Our Doctors", href: "/doctors", description: "Meet the founder and dental team" },
+      { label: "About Dr. Shikhar", href: "/about", description: "Our founder, clinical standards and approach" },
+      { label: "Our Doctors", href: "/doctors", description: "Meet the founder and visiting consultants" },
       { label: "Technology & Safety", href: "/technology", description: "Our equipment and sterilization protocol" },
-      { label: "Special Programs", href: "/special-programs", description: "Camps, school and corporate programs" },
     ],
   },
   { label: "Treatments", href: "/treatments", mega: true },
-  { label: "Dental Implants", href: "/dental-implants" },
-  {
-    label: "Results",
-    href: "/smile-gallery",
-    children: [
-      { label: "Smile Gallery", href: "/smile-gallery", description: "Before & after transformations" },
-      { label: "Patient Testimonials", href: "/testimonials", description: "What patients say about us" },
-    ],
-  },
-  {
-    label: "Resources",
-    href: "/blog",
-    children: [
-      { label: "Blog", href: "/blog", description: "Oral-health guides in plain language" },
-      { label: "FAQs", href: "/faqs", description: "Answers to common questions" },
-    ],
-  },
-  { label: "Branches", href: "/branches" },
+  { label: "NRI Dental Care", href: "/nri-dental-care" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -49,7 +33,9 @@ export const footerNav = {
     { label: "Contact Us", href: "/contact" },
   ],
   patients: [
-    { label: "Book an Appointment", href: "/appointment" },
+    { label: "Book an Appointment", href: "/contact" },
+    { label: "NRI Dental Care", href: "/nri-dental-care" },
+    { label: "NRI Cost Calculator", href: "/nri-dental-care#cost-calculator" },
     { label: "Smile Gallery", href: "/smile-gallery" },
     { label: "Patient Testimonials", href: "/testimonials" },
     { label: "Blog", href: "/blog" },

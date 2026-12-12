@@ -18,7 +18,7 @@ export function CtaBanner({
   return (
     <section className={cn("pb-14 sm:pb-24", className)}>
       <div className="container-page">
-        <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-primary-950 px-6 py-12 text-white sm:rounded-[2.25rem] sm:px-14 sm:py-20">
+        <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-navy px-6 py-12 text-white sm:rounded-[2.25rem] sm:px-14 sm:py-20">
           <span className="glow absolute -right-32 -top-40 -z-10 size-[34rem] [--glow:rgb(58_116_192/0.38)]" aria-hidden="true" />
           <span className="glow absolute -bottom-48 -left-24 -z-10 size-[30rem] [--glow:rgb(195_38_47/0.22)]" aria-hidden="true" />
           <span className="emblem-mask absolute -bottom-16 -right-6 -z-10 hidden h-[24rem] text-white opacity-[0.05] sm:block" aria-hidden="true" />
@@ -28,20 +28,20 @@ export function CtaBanner({
             <h2 className="font-display mt-4 text-[clamp(1.95rem,1.35rem+2.8vw,3.3rem)] leading-[1.1] tracking-[-0.03em]">{title}</h2>
             <p className="mt-5 text-[1.05rem] leading-relaxed text-primary-200 sm:text-lg">{description}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ButtonLink href="/appointment" size="lg">
+              <ButtonLink href="/contact" size="lg">
                 <CalendarCheck className="size-5" aria-hidden="true" /> Book Appointment
                 <span lang="gu" className="font-gujarati text-[0.8125rem] font-semibold opacity-80">
                   · એપોઇન્ટમેન્ટ બુક કરો
                 </span>
               </ButtonLink>
-              <ButtonLink href="/contact" variant="outline-light" size="lg">
+              <ButtonLink href="/contact#branches" variant="outline-light" size="lg">
                 Contact Us
                 <span lang="gu" className="font-gujarati text-[0.8125rem] font-semibold opacity-80">
                   · સંપર્ક કરો
                 </span>
               </ButtonLink>
-              <ButtonLink href="/branches" variant="outline-light" size="lg">
-                Find your nearest clinic <ArrowRight className="size-5" aria-hidden="true" />
+              <ButtonLink href="/nri-dental-care" variant="outline-light" size="lg">
+                NRI Dental Care <ArrowRight className="size-5" aria-hidden="true" />
               </ButtonLink>
             </div>
           </div>

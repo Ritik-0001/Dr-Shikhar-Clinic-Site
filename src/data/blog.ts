@@ -404,6 +404,32 @@ export const posts: Post[] = [
 
 export const sortedPosts = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+
+/** Anchor id for an article heading (used by the table of contents). */
+export const headingId = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 60);
+
+/** Blog hub filters (Dec 9 spec): All, Dental Implants, Root Canal Care, Preventive & Family Care. */
+export const blogFilters = [
+  { key: "all", label: "All" },
+  { key: "implants", label: "Dental Implants" },
+  { key: "root-canal", label: "Root Canal Care" },
+  { key: "preventive", label: "Preventive & Family Care" },
+] as const;
+
+export type BlogFilterKey = (typeof blogFilters)[number]["key"];
+
+export function blogGroup(post: Pick<Post, "slug" | "category" | "treatment">): Exclude<BlogFilterKey, "all"> | null {
+  const c = post.category.toLowerCase();
+  if (c.includes("implant") || post.treatment === "dental-implants") return "implants";
+  if (c.includes("root canal") || post.treatment === "root-canal-treatment" || post.slug.includes("root-canal")) return "root-canal";
+  if (/(prevent|child|pediatric|gum|guide|family|hygiene)/.test(c)) return "preventive";
+  return null;
+}
 export const formatPostDateShort = (iso: string) =>
   new Date(`${iso}T00:00:00+05:30`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 export const formatPostDate = (iso: string) =>

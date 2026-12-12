@@ -2,9 +2,9 @@
 
 /* ------------------------------------------------------------------------------------------
    Design tokens
-   Brand colours were sampled from the client's logo:
-     blue #16478c  -> primary-700      red #c3262f  -> accent-600
-   Art direction: warm ivory canvas, deep navy ink, brand red used sparingly as the one accent.
+   Brand colours from Dr. Shikhar's Dec 9 spec:
+     navy #0B2E59 -> primary-900 / navy   red #C1272D -> accent-600   gold #C5A059 -> gold
+   Art direction: white canvas, navy for structure (nav, headers, footer), red for actions, gold as a quiet highlight.
    ------------------------------------------------------------------------------------------ */
 @theme static {
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -12,41 +12,48 @@
   /* Gujarati uses installed system fonts (no web-font download). Name/logo artwork is vector, so no text needs it. */
   --font-gujarati: "Noto Sans Gujarati", "Nirmala UI", "Gujarati Sangam MN", "Shruti", ui-sans-serif, system-ui, sans-serif;
 
-  /* Brand blue */
-  --color-primary-50: #f2f6fc;
-  --color-primary-100: #e4ecf8;
-  --color-primary-200: #c7daf2;
-  --color-primary-300: #9bbce7;
-  --color-primary-400: #6496d6;
-  --color-primary-500: #3a74c0;
-  --color-primary-600: #1f5aa7;
-  --color-primary-700: #16478c;
-  --color-primary-800: #133b73;
-  --color-primary-900: #11305c;
-  --color-primary-950: #0a1f3f;
+  /* Brand navy (Dec 9 spec: Primary Navy #0B2E59 = primary-900) */
+  --color-primary-50: #f1f5fb;
+  --color-primary-100: #e1e9f4;
+  --color-primary-200: #c2d2e8;
+  --color-primary-300: #94afd4;
+  --color-primary-400: #5d84b9;
+  --color-primary-500: #36629e;
+  --color-primary-600: #234e88;
+  --color-primary-700: #173f74;
+  --color-primary-800: #103564;
+  --color-primary-900: #0b2e59;
+  --color-primary-950: #081f3d;
+  --color-navy: #0b2e59;
 
-  /* Brand red (light steps are warmed to blush so they sit well on ivory) */
-  --color-accent-50: #fdf1ed;
-  --color-accent-100: #fbe2da;
-  --color-accent-200: #f8c9bd;
-  --color-accent-300: #f59f9a;
-  --color-accent-400: #ee6c70;
-  --color-accent-500: #dd444d;
-  --color-accent-600: #c3262f;
-  --color-accent-700: #a31e27;
-  --color-accent-800: #851c24;
-  --color-accent-900: #6c1d23;
-  --color-accent-950: #3b0d11;
+  /* Action red (Dec 9 spec: #C1272D = accent-600, used for primary CTAs) */
+  --color-accent-50: #fdf2f2;
+  --color-accent-100: #fbe3e3;
+  --color-accent-200: #f6c5c6;
+  --color-accent-300: #f09a9c;
+  --color-accent-400: #e4666a;
+  --color-accent-500: #d23f44;
+  --color-accent-600: #c1272d;
+  --color-accent-700: #a01f24;
+  --color-accent-800: #831c21;
+  --color-accent-900: #6c1c20;
+  --color-accent-950: #3b0c0e;
 
-  /* Warm neutrals */
-  --color-white: #fffdf9; /* warm white: cards on the ivory canvas (overrides Tailwind's pure white) */
-  --color-canvas: #faf5ec; /* page background */
-  --color-surface: #f3ebdb; /* alternate sand band */
-  --color-surface-2: #eadfc9; /* deeper sand */
-  --color-line: #e5dac4;
+  /* Subtle gold accent (Dec 9 spec: #C5A059 for NRI savings, trust badges, subtle borders) */
+  --color-gold: #c5a059;
+  --color-gold-50: #faf5ea;
+  --color-gold-100: #f3e7cc;
+  --color-gold-700: #7d5f22; /* text on light backgrounds (5:1 on white) */
+
+  /* Neutrals: white canvas with cool light bands */
+  --color-white: #ffffff;
+  --color-canvas: #ffffff; /* page background */
+  --color-surface: #f4f7fb; /* alternate band */
+  --color-surface-2: #e8eef6;
+  --color-line: #e1e7ef;
   --color-ink: #0e1d33;
   --color-ink-soft: #2c3d57;
-  --color-muted: #566379;
+  --color-muted: #52607a;
   --color-whatsapp: #1fa855; /* icon-only use (3.1:1 on white glyph) */
   --color-whatsapp-deep: #0f7f43; /* text buttons (5.1:1 with white text) */
 
@@ -54,7 +61,7 @@
   --shadow-soft: 0 1px 2px rgb(14 29 51 / 0.04);
   --shadow-card: 0 1px 2px rgb(14 29 51 / 0.04), 0 22px 44px -30px rgb(14 29 51 / 0.28);
   --shadow-lift: 0 2px 4px rgb(14 29 51 / 0.05), 0 34px 64px -34px rgb(14 29 51 / 0.4);
-  --shadow-cta: 0 14px 28px -12px rgb(195 38 47 / 0.55);
+  --shadow-cta: 0 14px 28px -12px rgb(193 39 45 / 0.5);
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -203,7 +210,7 @@
 
 /* Big, blurred colour wash used for atmosphere. Set the colour with [--glow:rgb(...)] */
 @utility glow {
-  background: radial-gradient(closest-side, var(--glow, rgb(246 205 188 / 0.6)), transparent);
+  background: radial-gradient(closest-side, var(--glow, rgb(54 98 158 / 0.18)), transparent);
   border-radius: 9999px;
   pointer-events: none;
 }
@@ -221,8 +228,8 @@
 /* Soft page-level wash behind inner-page headers; it dissolves into the canvas instead of ending on a hard edge */
 @utility bg-hero-glow {
   background-image:
-    radial-gradient(55% 70% at 92% 0%, rgb(240 207 160 / 0.42), transparent 70%),
-    radial-gradient(45% 60% at 0% 70%, rgb(246 205 188 / 0.5), transparent 70%);
+    radial-gradient(55% 70% at 92% 0%, rgb(197 160 89 / 0.16), transparent 70%),
+    radial-gradient(45% 60% at 0% 70%, rgb(54 98 158 / 0.12), transparent 70%);
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
 }
@@ -638,4 +645,11 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Blog hub filter (components/blog/blog-filter.tsx): hide cards outside the chosen topic. */
+[data-blog-filter="implants"] [data-group]:not([data-group="implants"]),
+[data-blog-filter="root-canal"] [data-group]:not([data-group="root-canal"]),
+[data-blog-filter="preventive"] [data-group]:not([data-group="preventive"]) {
+  display: none;
 }

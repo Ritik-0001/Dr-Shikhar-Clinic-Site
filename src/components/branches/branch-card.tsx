@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin, Navigation, Phone } from "lucide-react";
+import { ArrowRight, CalendarCheck, Clock, MapPin, Navigation, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/brand-icons";
 import { ButtonLink } from "@/components/ui/button";
 import { directionsUrl, type Branch } from "@/data/branches";
@@ -85,12 +85,16 @@ export function BranchCard({ branch: b, index = 0, compact = false }: { branch: 
               {b.phone.display}
             </a>
           </li>
-          {!compact && (
-            <li className="flex gap-3">
-              <Clock className="mt-1 size-5 shrink-0 text-accent-600" aria-hidden="true" />
-              <HoursLines />
+          {b.landmark && (
+            <li className="flex gap-3 text-[0.95rem] text-muted">
+              <Navigation className="mt-1 size-5 shrink-0 text-accent-600" aria-hidden="true" />
+              <span>Landmark: {b.landmark}</span>
             </li>
           )}
+          <li className="flex gap-3">
+            <Clock className="mt-1 size-5 shrink-0 text-accent-600" aria-hidden="true" />
+            <HoursLines />
+          </li>
         </ul>
 
         {!compact && (
@@ -102,6 +106,9 @@ export function BranchCard({ branch: b, index = 0, compact = false }: { branch: 
         <div className="mt-auto grid grid-cols-2 gap-2.5 pt-7 sm:flex sm:flex-wrap">
           <ButtonLink href={directionsUrl(b)} size="md" className="col-span-2">
             <Navigation className="size-4" aria-hidden="true" /> Get Directions
+          </ButtonLink>
+          <ButtonLink href={`/contact?branch=${b.slug}#book`} variant="secondary" size="md" className="col-span-2">
+            <CalendarCheck className="size-4" aria-hidden="true" /> Book Visit
           </ButtonLink>
           <ButtonLink href={telUrl(b)} variant="outline" size="md">
             <Phone className="size-4" aria-hidden="true" /> Call

@@ -22,7 +22,7 @@ const tones: Record<Post["cover"]["tone"], { box: string; glowA: string; glowB: 
   sky: {
     box: "bg-primary-100 text-primary-800",
     glowA: "[--glow:rgb(255_253_249/0.9)]",
-    glowB: "[--glow:rgb(246_205_188/0.8)]",
+    glowB: "[--glow:rgb(54_98_158/0.12)]",
   },
 };
 

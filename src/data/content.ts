@@ -76,7 +76,7 @@ export const values: Feature[] = [
 
 export const whyChooseUs: Feature[] = [
   { title: "Experienced Dental Team", text: "A skilled team led by our founder, Dr. Shikhar Selara, who is a BDS dental surgeon.", icon: Users },
-  { title: "Multispeciality Dental Care", text: "From check-ups and fillings to implants and aligners: eleven specialities, one trusted clinic.", icon: Layers },
+  { title: "Multispeciality Dental Care", text: "From check-ups and fillings to implants and aligners, every speciality under one roof.", icon: Layers },
   { title: "Digital Diagnosis", text: "Digital X-rays and intraoral photos for accurate diagnosis you can actually see.", icon: ScanLine },
   { title: "Advanced Equipment", text: "Rotary endodontics, apex locators, ultrasonic scalers and more.", icon: Microscope },
   { title: "International Sterilization Protocols", text: "Autoclaved instruments and surfaces disinfected after every patient.", icon: ShieldCheck },

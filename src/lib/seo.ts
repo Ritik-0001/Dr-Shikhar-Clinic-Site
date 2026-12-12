@@ -6,6 +6,8 @@ import { absoluteUrl } from "./contact";
 
 type PageMeta = {
   title: string;
+  /** Use `title` exactly as given (no " | Shree Hari Dental Care" suffix): for titles that already name the clinic. */
+  absoluteTitle?: boolean;
   description: string;
   path: string;
   keywords?: string[];
@@ -16,10 +18,10 @@ type PageMeta = {
 /** Per-page metadata: title, description, canonical URL, Open Graph and Twitter cards. */
 const shareImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` };
 
-export function pageMetadata({ title, description, path, keywords, type = "website", publishedTime }: PageMeta): Metadata {
-  const fullTitle = `${title} | ${site.name}`;
+export function pageMetadata({ title, absoluteTitle = false, description, path, keywords, type = "website", publishedTime }: PageMeta): Metadata {
+  const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords,
     alternates: { canonical: path },
@@ -42,9 +44,10 @@ const weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "F
 
 export const organizationJsonLd = () => ({
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "MedicalOrganization"],
   "@id": absoluteUrl("/#organization"),
   name: site.name,
+  founder: { "@id": absoluteUrl("/about#founder") },
   alternateName: [site.shortName, site.nameGujarati],
   url: site.url,
   logo: absoluteUrl("/brand/emblem.png"),
@@ -67,7 +70,7 @@ export const websiteJsonLd = () => ({
 export function dentistJsonLd(b: Branch) {
   return {
     "@context": "https://schema.org",
-    "@type": ["Dentist", "MedicalBusiness"],
+    "@type": ["Dentist", "MedicalClinic"],
     "@id": absoluteUrl(`/branches/${b.slug}#dentist`),
     name: b.listingName,
     url: absoluteUrl(`/branches/${b.slug}`),
@@ -94,9 +97,25 @@ export function dentistJsonLd(b: Branch) {
     })),
     sameAs: [site.instagram.url, b.mapsUrl],
     parentOrganization: { "@id": absoluteUrl("/#organization") },
+    founder: { "@id": absoluteUrl("/about#founder") },
     areaServed: b.serves.map((name) => ({ "@type": "Place", name })),
   };
 }
+
+/** Dr. Shikhar as a schema.org Person, linked to the clinic (About page, articles he has reviewed). */
+export const founderJsonLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": absoluteUrl("/about#founder"),
+  name: site.founder.name,
+  jobTitle: "Dental Surgeon",
+  honorificSuffix: "BDS",
+  url: absoluteUrl("/about"),
+  worksFor: { "@id": absoluteUrl("/#organization") },
+  affiliation: { "@id": absoluteUrl("/#organization") },
+  knowsAbout: ["Dental implants", "Root canal treatment", "Endodontics", "Oral surgery", "Family dentistry"],
+  ...(site.registration ? { identifier: site.registration } : {}),
+});
 
 export const faqJsonLd = (faqs: Faq[]) => ({
   "@context": "https://schema.org",
@@ -129,7 +148,9 @@ export const articleJsonLd = (p: { title: string; description: string; path: str
   dateModified: p.date,
   mainEntityOfPage: absoluteUrl(p.path),
   keywords: p.keywords?.join(", "),
-  author: { "@type": "Organization", name: site.name },
+  author: site.blogReviewedByFounder
+    ? { "@type": "Person", "@id": absoluteUrl("/about#founder"), name: site.founder.name, url: absoluteUrl("/about") }
+    : { "@type": "Organization", name: site.name, url: site.url },
   publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: absoluteUrl("/brand/emblem.png") } },
   image: absoluteUrl("/opengraph-image"),
 });
