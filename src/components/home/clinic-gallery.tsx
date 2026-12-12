@@ -27,7 +27,8 @@ export async function ClinicGallery() {
           {filled.map(({ branch, photos }) => (
             <div key={branch.slug}>
               <p className="text-sm font-bold text-ink-soft">
-                {branch.shortName}, {branch.city}
+                {branch.shortName}
+                {branch.city !== branch.shortName && `, ${branch.city}`}
               </p>
               <ul className="swipe-row mt-3 md:grid-cols-3">
                 {photos.map((photo) => (
