@@ -71,10 +71,12 @@ export async function Hero() {
                 <HeroSlideshow slides={slides} />
               )}
             </div>
-            <div className="absolute -left-3 bottom-[10%] rounded-2xl border-l-4 border-gold bg-white px-4 py-3 shadow-card sm:-left-8">
-              <p className="text-sm font-extrabold leading-tight text-primary-900">{site.founder.name}</p>
-              <p className="text-xs font-semibold text-muted">{site.founder.credential}</p>
-            </div>
+            {portrait && (
+              <div className="absolute -left-3 bottom-[10%] rounded-2xl border-l-4 border-gold bg-white px-4 py-3 shadow-card sm:-left-8">
+                <p className="text-sm font-extrabold leading-tight text-primary-900">{site.founder.name}</p>
+                <p className="text-xs font-semibold text-muted">{site.founder.credential}</p>
+              </div>
+            )}
           </div>
         </div>
       </div>

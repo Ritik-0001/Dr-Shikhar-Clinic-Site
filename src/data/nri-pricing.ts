@@ -24,7 +24,7 @@ export const currencies: Currency[] = [
   { code: "GBP", label: "GBP (£)", symbol: "£", inrPerUnit: 107 },
   { code: "CAD", label: "CAD (C$)", symbol: "C$", inrPerUnit: 61 },
   { code: "AUD", label: "AUD (A$)", symbol: "A$", inrPerUnit: 55 },
-  { code: "AED", label: "AED (د.إ)", symbol: "د.إ", inrPerUnit: 23 },
+  { code: "AED", label: "AED (د.إ)", symbol: "AED ", inrPerUnit: 23 }, // Latin prefix: the Arabic sign reorders inside English text
   { code: "INR", label: "INR (₹)", symbol: "₹", inrPerUnit: 1 },
 ];
 
