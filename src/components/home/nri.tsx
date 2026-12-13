@@ -16,7 +16,7 @@ export function NriSection() {
           </h2>
           <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-primary-100 sm:text-lg">
             International patients from the US, UK, Canada, Australia, and the Middle East can typically save{" "}
-            <strong className="font-bold text-gold">60% to 75%</strong> on dental implants and full-mouth rehabilitation with pre-planned itineraries.
+            <strong className="font-bold text-gold">about 88% to 95%</strong> on dental implants and full-mouth rehabilitation with pre-planned itineraries.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row [&>*]:max-sm:w-full">
             <ButtonLink href="/nri-dental-care#cost-calculator" size="lg">

@@ -42,6 +42,9 @@ export type PricedProcedure = {
   savingText: string;
 };
 
+/** The memo's saving as a number (e.g. "~92%" -> 92). The calculator and the page copy both use these figures. */
+export const savingPct = (p: PricedProcedure) => Number(p.savingText.replace(/[^0-9.]/g, ""));
+
 export const procedures: PricedProcedure[] = [
   { key: "consult", name: "Consultation & Digital X-Ray", inr: [400, 800], usdText: "~$5 – $10", abroadUsd: [150, 250], savingText: "~95%" },
   { key: "rct", name: "Single-Sitting Root Canal (RCT)", inr: [4500, 7000], usdText: "~$55 – $85", abroadUsd: [900, 1500], savingText: "~92%" },

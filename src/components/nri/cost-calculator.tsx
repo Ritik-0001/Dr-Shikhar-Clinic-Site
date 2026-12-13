@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/brand-icons";
-import { currencies, inrFormat, money, pricingNote, procedures, ratesUpdated, type CurrencyCode } from "@/data/nri-pricing";
+import { currencies, inrFormat, money, pricingNote, procedures, ratesUpdated, savingPct as memoSaving, type CurrencyCode } from "@/data/nri-pricing";
 import { cn } from "@/lib/cn";
 import { whatsappUrl } from "@/lib/contact";
 
@@ -25,16 +25,18 @@ export function CostCalculator({ whatsapp, clinicName }: { whatsapp: string; cli
     let hi = 0;
     let abroadLo = 0;
     let abroadHi = 0;
+    // Savings use the memo's own per-procedure figures (~88% to ~95%), so the calculator matches the fee table
+    // and the page copy instead of showing a separately computed number.
+    let savingInr = 0;
     for (const p of procedures) {
       const n = qty[p.key] ?? 0;
       lo += p.inr[0] * n;
       hi += p.inr[1] * n;
       abroadLo += p.abroadUsd[0] * n * usdRate;
       abroadHi += p.abroadUsd[1] * n * usdRate;
+      savingInr += (((p.abroadUsd[0] + p.abroadUsd[1]) / 2) * n * usdRate * memoSaving(p)) / 100;
     }
-    const mid = (lo + hi) / 2;
     const abroadMid = (abroadLo + abroadHi) / 2;
-    const savingInr = Math.max(0, abroadMid - mid);
     const savingPct = abroadMid > 0 ? Math.round((savingInr / abroadMid) * 100) : 0;
     return { lo, hi, abroadLo, abroadHi, savingInr, savingPct, count: Object.values(qty).reduce((a, b) => a + b, 0) };
   }, [qty]);

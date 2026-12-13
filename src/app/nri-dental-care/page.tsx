@@ -102,7 +102,7 @@ export default function NriDentalCarePage() {
             World-Class Dental Implants &amp; Smile Rehabilitation During Your India Visit
           </h1>
           <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-primary-100 sm:text-lg">
-            Typically save 60% to 75% compared to US, UK, Canada, and Australia dental fees while receiving precision-planned treatment tailored to your travel dates.
+            Typically save about 88% to 95% compared to US, UK, Canada, and Australia dental fees while receiving precision-planned treatment tailored to your travel dates.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row [&>*]:max-sm:w-full">
             <ButtonLink href={consultLink} external size="lg">
