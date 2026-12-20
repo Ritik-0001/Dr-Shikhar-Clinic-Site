@@ -28,7 +28,8 @@ export const doctors: Doctor[] = [
     title: "Dental Surgeon",
     role: "Founder, Shree Hari Dental Care",
     initials: "SS",
-    photo: null,
+    // Portrait sent by Dr. Shikhar on WhatsApp (Dec 20), resized and stripped of metadata.
+    photo: "/images/team/dr-shikhar-selara.jpg",
     bio: [
       "Dr. Shikhar Selara is a BDS-qualified dental surgeon and the founder of Shree Hari Dental Care. He built the clinic around a simple idea: dental treatment should be ethical, painless and evidence-based, and within reach of every family in Gujarat.",
       "That idea shapes every appointment. Patients are listened to first, shown their diagnosis, and given honest options before any treatment begins. Prevention and patient education come before drills and fillings, because the best outcome is the one you never need a procedure for.",

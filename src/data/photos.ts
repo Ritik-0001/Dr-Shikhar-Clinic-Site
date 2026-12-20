@@ -110,6 +110,7 @@ export const photoSlots: PhotoSlot[] = [
       ratio: "4 / 5",
       hint: "A friendly, well-lit portrait. Head and shoulders work best.",
       alt: `${d.name}, ${d.credential}`,
+      defaultSrc: d.photo ?? undefined,
     }),
   ),
   {
