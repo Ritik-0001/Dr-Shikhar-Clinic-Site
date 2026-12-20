@@ -111,6 +111,7 @@ export const founderJsonLd = () => ({
   jobTitle: "Dental Surgeon",
   honorificSuffix: "BDS",
   url: absoluteUrl("/about"),
+  image: absoluteUrl("/images/team/dr-shikhar-selara.jpg"),
   worksFor: { "@id": absoluteUrl("/#organization") },
   affiliation: { "@id": absoluteUrl("/#organization") },
   knowsAbout: ["Dental implants", "Root canal treatment", "Endodontics", "Oral surgery", "Family dentistry"],

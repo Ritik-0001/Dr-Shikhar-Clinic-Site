@@ -16,8 +16,8 @@ async function heroSlides(): Promise<SitePhoto[]> {
 /**
  * Home hero (Dec 9 spec, Section 1.1): two columns on white. Left: eyebrow, H1, subheadline, red "Book an Appointment"
  * and navy outline "NRI Cost Calculator". Right: Dr. Shikhar's portrait, loaded with priority.
- * TODO(client): the portrait shows as soon as it is uploaded in the admin panel (Team group, "Dr. Shikhar Selara");
- * until then the clinic photo slideshow fills the space.
+ * The portrait is the photo Dr. Shikhar sent (Dec 20); an upload in the admin panel (Team group, "Dr. Shikhar Selara")
+ * replaces it. Without any portrait the clinic photo slideshow fills the space.
  */
 export async function Hero() {
   const portrait = await getPhoto("doctor-dr-shikhar-selara");
